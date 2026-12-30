@@ -24,10 +24,7 @@ export function About() {
   return (
     <section className="about" id="about">
       <div className="wrap">
-        <h2 data-words>
-          Aim Plastic makes, supplies and exports PVC compounds, masterbatch and transparent granules. We buy fine-grade
-          raw material, test what we make, and adjust the formulation when your product needs it.
-        </h2>
+        <h2 data-words>PVC compounds, masterbatch and transparent granules, made and tested in Delhi.</h2>
         <div className="about-row">
           <div className="about-photo" data-clip>
             <Image src="/img/transparent.jpg" alt="Transparent PVC granules on a dark table" fill sizes="(max-width: 900px) 92vw, 55vw" data-drift />
@@ -68,7 +65,7 @@ export function Capacity() {
 export function Range() {
   return (
     <>
-      <h3 className="range-title">Also in our range</h3>
+      <h3 className="range-title" data-title>Also in our range</h3>
       <div className="range" data-reveal>
         {range.map((r) => (
           <a key={r.name} href="#contact">

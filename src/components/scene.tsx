@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Granules } from "@/lib/granules";
 import { products } from "@/lib/site";
@@ -76,14 +75,12 @@ export function Scene() {
 
         <div className={chapter === 0 ? "wrap scene-open on" : "wrap scene-open"} inert={chapter !== 0}>
           <h2>Same granule, five jobs</h2>
-          <p>Keep scrolling and watch the granules take the shape of each product.</p>
         </div>
 
         {products.map((p, i) => (
           <div key={p.slug} className={chapter === i + 1 ? "wrap scene-product on" : "wrap scene-product"} inert={chapter !== i + 1}>
             <h2>{p.name.split(" ").map((word) => <span key={word}>{word} </span>)}</h2>
-            <p>{p.short}</p>
-            <Link className="btn white" href={`/products/${p.slug}`}>View product</Link>
+            <a className="btn white" href="#contact" data-product={p.name}>Ask for a price</a>
           </div>
         ))}
 

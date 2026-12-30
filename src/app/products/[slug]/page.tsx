@@ -47,10 +47,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             <div className="intro-photo" data-clip>
               <Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 900px) 92vw, 55vw" data-drift />
             </div>
-            <div>
+            <div data-rise>
               <p>{product.intro[1]}</p>
               {product.trade && (
-                <dl data-reveal>
+                <dl>
                   {product.trade.map((t) => (
                     <div key={t.label}><dt>{t.label}</dt><dd>{t.value}</dd></div>
                   ))}
@@ -92,7 +92,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       <section className="lineup">
         <div className="wrap">
           <h2 data-title>Other compounds</h2>
-          <div className="panels">
+          <div className="panels" data-reveal>
             {products.filter((p) => p !== product).map((p) => (
               <Link key={p.slug} href={`/products/${p.slug}`}>
                 <Image src={p.image} alt={p.imageAlt} fill sizes="(max-width: 900px) 92vw, 640px" />

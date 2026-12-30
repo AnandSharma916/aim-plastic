@@ -10,7 +10,7 @@ export function Ordering() {
       <div className="wrap">
         <div className="ordering-side">
           <h2 data-title>From first message to regular supply</h2>
-          <div className="terms">
+          <div className="terms" data-reveal>
             {traded.map((p) => (
               <div key={p.slug}>
                 <h3>{p.name}</h3>
@@ -28,7 +28,7 @@ export function Ordering() {
         <ol>
           <li className="rail" aria-hidden="true"><i data-draw /></li>
           {steps.map((s) => (
-            <li key={s.name}><h3>{s.name}</h3><p>{s.text}</p></li>
+            <li key={s.name}><div data-rise="right"><h3>{s.name}</h3><p>{s.text}</p></div></li>
           ))}
         </ol>
       </div>

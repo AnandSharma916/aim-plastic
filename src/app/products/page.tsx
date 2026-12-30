@@ -30,13 +30,13 @@ export default function ProductsPage() {
         {products.map((p) => (
           <article key={p.slug} style={{ background: p.ground, color: p.ink }}>
             <div className="wrap">
-              <div>
+              <div data-rise="left">
                 <h2>{p.name}</h2>
                 <p>{p.short}</p>
                 <ul>{p.grades.map((g) => p.slug !== "oem-pvc-compounding" && <li key={g.name}>{g.name}</li>)}</ul>
                 <Link className="btn white" href={`/products/${p.slug}`}>View {p.name}</Link>
               </div>
-              <div className="stack-photo"><Image src={p.image} alt={p.imageAlt} fill sizes="(max-width: 900px) 92vw, 50vw" /></div>
+              <div className="stack-photo" data-clip><Image src={p.image} alt={p.imageAlt} fill sizes="(max-width: 900px) 92vw, 50vw" /></div>
             </div>
           </article>
         ))}

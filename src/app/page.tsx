@@ -1,14 +1,15 @@
 import Image from "next/image";
-import Link from "next/link";
-import { About, Capacity, Range } from "@/components/company";
+import { About, Capacity } from "@/components/company";
 import { Enquiry } from "@/components/enquiry";
 import { Finder } from "@/components/finder";
+import { Gallery } from "@/components/gallery";
 import { Banner } from "@/components/banner";
+import { Ticker } from "@/components/ticker";
 import { Scene } from "@/components/scene";
 import { Laptop } from "@/components/laptop";
 import { PlantLine } from "@/components/line";
-import { Ordering } from "@/components/ordering";
 import { Quality } from "@/components/quality";
+import { Deck, Ribbon } from "@/components/showcase";
 import { faqs, products, site } from "@/lib/site";
 
 const industries = [
@@ -43,7 +44,11 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business) }} />
       <Banner />
 
+      <Ticker />
+
       <About />
+
+      <Ribbon />
 
       <Scene />
 
@@ -52,18 +57,19 @@ export default function Home() {
       <section className="lineup" id="products">
         <div className="wrap">
           <h2 data-title>Our PVC compounds</h2>
-          <div className="panels">
+          <div className="panels" data-reveal>
             {products.map((p) => (
-              <Link key={p.slug} href={`/products/${p.slug}`}>
+              <a key={p.slug} href="#contact" data-product={p.name}>
                 <Image src={p.image} alt={p.imageAlt} fill sizes="(max-width: 900px) 92vw, 640px" />
                 <h3>{p.name}</h3>
-                <div><p>{p.short}</p><span>View details</span></div>
-              </Link>
+                <div><span>Ask for a price</span></div>
+              </a>
             ))}
           </div>
-          <Range />
         </div>
       </section>
+
+      <Gallery />
 
       <PlantLine />
 
@@ -87,18 +93,19 @@ export default function Home() {
 
       <Capacity />
 
-      <Ordering />
-
       <section className="match">
         <div className="match-photo" data-expand>
           <Image src="/img/banner/oem.jpg" alt="Jars of coloured PVC granules" fill sizes="100vw" data-drift />
         </div>
         <div className="wrap">
           <h2 data-title>Need a special colour or hardness?</h2>
-          <p>Send a sample or your specification. We make the compound to match.</p>
-          <a className="btn accent" href="#contact">Request a custom grade</a>
+          <div data-rise>
+            <a className="btn accent" href="#contact">Request a custom grade</a>
+          </div>
         </div>
       </section>
+
+      <Deck />
 
       <section className="voices">
         <div className="wrap">
@@ -119,8 +126,8 @@ export default function Home() {
       <section className="faq" id="faq">
         <div className="wrap">
           <h2 data-title>Questions buyers ask</h2>
-          <div>
-            {faqs.map((f) => (
+          <div data-reveal>
+            {faqs.slice(0, 4).map((f) => (
               <details key={f.q} name="faq"><summary>{f.q}</summary><p>{f.a}</p></details>
             ))}
           </div>

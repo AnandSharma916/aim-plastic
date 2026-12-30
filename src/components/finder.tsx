@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 import { products, site } from "@/lib/site";
 
@@ -31,8 +30,7 @@ export function Finder() {
       <div className="wrap">
         <div>
           <h2 data-title>What are you making?</h2>
-          <p>Choose the closest match and we will point you to a grade.</p>
-          <div className="finder-list">
+          <div className="finder-list" data-rise="left">
             {uses.map((u, i) => (
               <button key={u.name} type="button" aria-pressed={i === active} onClick={() => setActive(i)}>
                 <span>{u.name}</span>
@@ -40,7 +38,7 @@ export function Finder() {
             ))}
           </div>
         </div>
-        <div className="finder-result" aria-live="polite">
+        <div className="finder-result" data-rise="right" aria-live="polite">
           <div className="finder-photo">
             <Image key={use.image} src={use.image} alt="" fill sizes="(max-width: 900px) 92vw, 620px" />
           </div>
@@ -56,7 +54,6 @@ export function Finder() {
             )}
             <div className="actions">
               <a className="btn blue" href={`https://wa.me/${site.whatsapp}?text=${message}`} target="_blank" rel="noreferrer">Ask for a price</a>
-              <Link className="btn outline" href={`/products/${product.slug}`}>View product</Link>
             </div>
           </div>
         </div>

@@ -1,0 +1,122 @@
+/* Phone and tablet adjustments. Imported last, so these rules win. */
+:root { --bar: 0px; }
+
+/* Tablets and phones: the pinned sections never grow taller than the screen */
+@media (max-width: 1000px) {
+  .footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .contact-side a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+}
+@media (max-width: 900px) {
+  .scene-stage, .walk-stage, .making-stage, .strip-stage { min-height: 0; height: calc(100svh - var(--head) - var(--bar)); }
+  .scene { height: 420svh; }
+  .walk, .making { height: 340svh; }
+  .finder-list { margin-top: 24px; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); }
+  .finder-list button { scroll-snap-align: start; }
+  .scene-product h2 + .btn { margin-top: 20px; }
+  .contact-side a { overflow-wrap: anywhere; }
+}
+
+/* Upright phones: shortcuts become a bar along the bottom instead of covering the text */
+@media (max-width: 700px) and (orientation: portrait) {
+  :root { --bar: calc(64px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: var(--bar); }
+  .float { inset: auto 0 0; display: flex; gap: 8px; height: var(--bar); padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -4px 18px rgb(7 26 61 / .16); }
+  .float > * { flex: 1; height: 48px; border-radius: 10px; box-shadow: none; }
+  .float b, .float > a:is(:hover, :focus-visible) b { order: 1; max-width: none; margin-inline: 8px 0; }
+  .float .whatsapp svg { width: 26px; height: 26px; }
+  .float .whatsapp::before { content: none; }
+  .float .up { display: none; }
+  .float .up.on { display: flex; flex: none; width: 48px; border-radius: 50%; background: var(--pale); }
+  .footer { padding-bottom: 40px; }
+  .banner { height: calc(100svh - 108px - var(--bar)); min-height: 440px; }
+  .banner-nav { padding-bottom: 6px; }
+  .banner-nav .wrap, .scene-nav { padding-right: var(--gutter); }
+  .announce p { white-space: normal; font-size: 14px; line-height: 1.25; }
+  .about dd { font-size: clamp(1.5rem, 7.4vw, 1.9rem); }
+  .panels a { min-height: 300px; }
+  .fields .btn { flex-basis: 100%; }
+}
+
+/* Small phones */
+@media (max-width: 359px) {
+  .slide :is(h1, h2) { font-size: 2rem; }
+  .slide p { margin: 14px 0 20px; font-size: 1rem; }
+  .slide .wrap { padding-top: 28px; }
+  .slide .btn { padding-inline: 16px; }
+  .finder-text dl { grid-template-columns: 1fr 1fr; }
+  .uses h3 { font-size: 1.1rem; }
+}
+@media (max-width: 700px) and (max-height: 640px) and (orientation: portrait) {
+  .scene-product { padding-top: 44svh; }
+  .making .wrap { gap: 18px; }
+  .making h2, .walk h2 { font-size: 1.8rem; }
+}
+
+/* Phones held sideways: little height, so text sits beside the picture */
+@media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+  :root { --head: 56px; --space: 64px; }
+  .header > .wrap { min-height: 56px; }
+  .logo { height: 40px; }
+  .header-side :is(.call, .menu) { width: 44px; height: 44px; }
+  .header-side .btn { min-height: 44px; }
+  .mobile-nav { padding-top: 76px; }
+  section { scroll-margin-top: 56px; }
+
+  /* The header already has a call button */
+  .float .up, .float .ring-us { display: none; }
+  .float > * { min-width: 48px; height: 48px; padding-inline: 8px; }
+  .footer { padding-bottom: 72px; }
+
+  .banner { height: calc(100svh - 56px); min-height: 300px; }
+  .slide .wrap { justify-content: center; padding-block: 12px 60px; }
+  .slide :is(h1, h2) { max-width: 13em; font-size: 1.9rem; }
+  .slide p { margin: 10px 0 16px; max-width: 26em; font-size: 1rem; }
+  .slide .btn { min-height: 44px; }
+  .slide::after { background: linear-gradient(90deg, rgb(4 14 36) 9%, rgb(4 14 36 / .7) 48%, rgb(4 14 36 / 0) 80%); }
+  .banner-nav { padding-bottom: 0; }
+
+  .scene-open { top: 20px; }
+  .scene-open h2, .scene-product h2 { font-size: 2rem; }
+  .scene-product { inset-block: 0 56px; justify-content: center; padding-top: 0; }
+  .scene-product h2 + .btn { margin-top: 16px; }
+  .scene-nav { padding-bottom: 6px; }
+
+  .walk-stage { padding-block: 16px 14px; }
+  .walk h2, .making h2 { font-size: 1.8rem; }
+  .walk-view { flex: 1 1 0; margin-block: 8px; }
+  .walk-bar { margin-bottom: 10px; }
+  .walk li h3 { font-size: 1.25rem; }
+
+  .making .wrap { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4vw; }
+  .making-text { display: block; }
+  .making ol { margin-top: 20px; }
+  .laptop { width: min(100%, calc((100svh - var(--head) - 40px) * 1.6)); }
+
+  .quality .wrap { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 5vw; }
+  .puller { max-height: 300px; }
+  .about-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+  .about-photo { aspect-ratio: auto; min-height: 260px; }
+  .about dd { font-size: 1.5rem; }
+  .finder-result { flex-direction: row; }
+  .finder-photo { flex: 1 1 40%; aspect-ratio: auto; }
+  .finder-text { flex: 1 1 60%; }
+  .panels { grid-template-columns: 1fr 1fr; }
+  .panels a { min-height: 230px; }
+  .panels a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .uses ul { grid-auto-rows: 30vw; }
+  .deck li > div { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); height: calc(100svh - var(--head) - 82px); min-height: 0; }
+  .deck li > div > div:first-child { padding: 24px; }
+  .deck h3 { font-size: 1.8rem; }
+  .output li:first-child { min-height: 160px; }
+}
+@media (max-width: 799px) and (max-height: 500px) and (orientation: landscape) {
+  /* The 3D shape sits high in its canvas on small screens: a taller canvas on the right centres it beside the text */
+  .scene-view { inset: 0 0 auto auto; width: 56%; height: 165%; }
+  .scene-product h2 { max-width: 7.5em; }
+}
+@media (max-width: 359px) {
+  .float { gap: 6px; padding-inline: 8px; }
+  .float > * { padding-inline: 4px; font-size: 16px; }
+  .float b, .float > a:is(:hover, :focus-visible) b { margin-inline: 5px 0; }
+  .float .whatsapp svg, .float .ring-us svg { width: 21px; height: 21px; }
+}

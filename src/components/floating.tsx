@@ -1,17 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 
 /** Fixed shortcuts: back to top (with reading progress), call and WhatsApp. */
 export function Floating() {
-  const root = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const update = () => {
       const length = document.documentElement.scrollHeight - innerHeight;
-      root.current?.style.setProperty("--read", String(length > 0 ? scrollY / length : 0));
+      document.documentElement.style.setProperty("--read", String(length > 0 ? scrollY / length : 0));
       setScrolled(scrollY > innerHeight * 0.8);
     };
     update();
@@ -20,7 +19,7 @@ export function Floating() {
   }, []);
 
   return (
-    <div ref={root} className="float">
+    <div className="float">
       <button type="button" className={scrolled ? "up on" : "up"} inert={!scrolled} aria-label="Back to top" onClick={() => scrollTo({ top: 0, behavior: "smooth" })}>
         <svg className="read-ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25.500" pathLength="1" /></svg>
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7" /></svg>

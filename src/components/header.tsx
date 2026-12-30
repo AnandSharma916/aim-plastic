@@ -3,15 +3,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type MouseEvent, useEffect, useState } from "react";
+import { type MouseEvent, useEffect, useRef, useState } from "react";
+import { Announce } from "@/components/announce";
 import { products, site } from "@/lib/site";
 
 const links = [
-  { label: "About", href: "/about", section: "about" },
-  { label: "Process", href: "/#process", section: "process" },
-  { label: "Quality", href: "/#quality", section: "quality" },
-  { label: "Industries", href: "/#industries", section: "industries" },
-  { label: "FAQ", href: "/#faq", section: "faq" },
+  { label: "About", section: "about" },
+  { label: "Gallery", section: "gallery" },
+  { label: "Process", section: "process" },
+  { label: "Quality", section: "quality" },
+  { label: "Industries", section: "industries" },
+  { label: "FAQ", section: "faq" },
 ];
 
 const phoneIcon = (
@@ -45,6 +47,25 @@ export function Header() {
   const current = useCurrentSection(pathname);
   const [mega, setMega] = useState(false);
   const [open, setOpen] = useState(false);
+  const nav = useRef<HTMLElement>(null);
+  const [hovered, setHovered] = useState<string>();
+  const lit = hovered ?? (mega ? "products" : current);
+
+  // Slide the highlight under the lit item.
+  useEffect(() => {
+    const place = () => {
+      const bar = nav.current!;
+      const item = bar.querySelector<HTMLElement>("[data-lit]");
+      bar.classList.toggle("has-lit", !!item);
+      if (!item) return;
+      const box = item.getBoundingClientRect();
+      bar.style.setProperty("--x", `${box.left - bar.getBoundingClientRect().left}px`);
+      bar.style.setProperty("--w", `${box.width}px`);
+    };
+    place();
+    addEventListener("resize", place);
+    return () => removeEventListener("resize", place);
+  }, [lit]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -65,21 +86,15 @@ export function Header() {
 
   return (
     <>
-      <div className="topbar">
-        <div className="wrap">
-          <span>PVC compound manufacturer, Bawana, Delhi</span>
-          <span>Open {site.hours}</span>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={`tel:${site.phone}`}>{site.phoneLabel}</a>
-        </div>
-      </div>
+      <Announce />
       <header className={open ? "header menu-open" : "header"} onClick={closeOnLink}>
         <div className="wrap">
           <Link href="/" aria-label="Aim Plastic home">
             <Image src="/img/logo.png" alt="Aim Plastic" width={462} height={240} className="logo" loading="eager" />
           </Link>
 
-          <nav className="main-nav" aria-label="Main">
+          <nav ref={nav} className="main-nav" aria-label="Main" onPointerLeave={() => setHovered(undefined)}>
+            <i className="nav-pill" aria-hidden="true" />
             <div
               className={mega ? "mega open" : "mega"}
               onPointerEnter={(e) => e.pointerType === "mouse" && setMega(true)}
@@ -90,7 +105,8 @@ export function Header() {
                 type="button"
                 aria-expanded={mega}
                 aria-controls="mega-panel"
-                data-current={current === "products" || pathname.startsWith("/products") || undefined}
+                data-lit={lit === "products" || undefined}
+                onPointerEnter={() => setHovered("products")}
                 onClick={(e) => {
                   // A mouse has already opened it by hovering.
                   const hovering = e.detail > 0 && matchMedia("(hover: hover)").matches;
@@ -103,25 +119,25 @@ export function Header() {
               <div className="mega-panel" id="mega-panel">
                 <div className="wrap">
                   {products.map((p) => (
-                    <Link key={p.slug} href={`/products/${p.slug}`} aria-current={pathname === `/products/${p.slug}` ? "page" : undefined}>
+                    <a key={p.slug} href="#contact" data-product={p.name}>
                       <span><Image src={p.image} alt="" fill sizes="240px" /></span>
                       {p.name}
-                    </Link>
+                    </a>
                   ))}
                   <p>
-                    Not sure which one you need? <Link href="/#finder">Find your grade</Link> or <Link href="/products">see all products</Link>
+                    Not sure which one you need? <Link href="/#finder">Find your grade</Link> or <Link href="/#products">see all products</Link>
                   </p>
                 </div>
               </div>
             </div>
             {links.map((l) => (
-              <Link key={l.href} href={l.href} data-current={current === l.section || pathname === l.href || undefined}>{l.label}</Link>
+              <Link key={l.section} href={`/#${l.section}`} data-lit={lit === l.section || undefined} onPointerEnter={() => setHovered(l.section)}>{l.label}</Link>
             ))}
           </nav>
 
           <div className="header-side">
             <a className="call" href={`tel:${site.phone}`} aria-label={`Call ${site.phoneLabel}`}>{phoneIcon}</a>
-            <a className="btn blue" href="#contact">Get a quote</a>
+            <a className="btn blue quote" href="#contact">Get a quote<i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="3"><path d="M6 18 18 6M8 6h10v10" /></svg></i></a>
             <button type="button" className="menu" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
               <i /><i />
             </button>
@@ -131,15 +147,14 @@ export function Header() {
         <nav className="mobile-nav" id="mobile-nav" aria-label="Mobile" data-lenis-prevent>
           <div className="mobile-products">
             {products.map((p) => (
-              <Link key={p.slug} href={`/products/${p.slug}`}>
+              <a key={p.slug} href="#contact" data-product={p.name}>
                 <span><Image src={p.image} alt="" fill sizes="64px" /></span>
                 {p.name}
-              </Link>
+              </a>
             ))}
           </div>
           <div className="mobile-links">
-            {links.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
-            <Link href="/contact">Contact</Link>
+            {links.map((l) => <Link key={l.section} href={`/#${l.section}`}>{l.label}</Link>)}
           </div>
           <div className="actions">
             <a className="btn blue" href="#contact">Get a quote</a>

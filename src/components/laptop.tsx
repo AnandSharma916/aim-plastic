@@ -4,9 +4,9 @@ import { useRef, useState } from "react";
 import { useProgress } from "@/lib/use-progress";
 
 const jobs = [
-  { name: "Cable", granule: "#e3261f", text: "Insulation and sheathing grades are extruded around the conductors." },
-  { name: "Pipe", granule: "#f4f6fa", text: "Rigid grades leave a ring-shaped die and cool into straight, stiff pipe." },
-  { name: "Hose", granule: "#ffc21a", text: "Flexible grades stay soft after cooling, so the finished tube bends and coils." },
+  { name: "Cable", granule: "#e3261f", text: "Insulation and sheathing grades" },
+  { name: "Pipe", granule: "#f4f6fa", text: "Rigid grades" },
+  { name: "Hose", granule: "#ffc21a", text: "Flexible grades" },
 ];
 
 /** Product length in drawing units, and how far a finished piece travels to leave the screen. */
@@ -147,7 +147,7 @@ export function Laptop() {
         <div className="wrap">
           <div className="making-text">
             <h2 data-title>From our granules to your product</h2>
-            <ol>
+            <ol data-rise>
               {jobs.map((j, i) => (
                 <li key={j.name} className={i === job ? "on" : i < job ? "done" : undefined}>
                   <i aria-hidden="true"><b /></i>

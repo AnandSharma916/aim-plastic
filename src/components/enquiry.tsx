@@ -1,52 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { type FormEvent, useState, useTransition } from "react";
-import { type EnquiryResult, sendEnquiry } from "@/app/actions";
 import { products, site } from "@/lib/site";
+import { useEnquiry } from "@/lib/use-enquiry";
 
 /** Enquiry form. Emails the plant through a server action, or opens WhatsApp with the details filled in. */
 export function Enquiry({ product, title = "Tell us what you are making" }: { product?: string; title?: string }) {
-  const [result, setResult] = useState<EnquiryResult>();
-  const [sending, startSending] = useTransition();
-
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const via = (event.nativeEvent as SubmitEvent).submitter?.getAttribute("value");
-    if (via === "whatsapp") return openWhatsApp(data);
-    if (sending) return;
-
-    setResult(undefined);
-    startSending(async () => {
-      try {
-        const answer = await sendEnquiry(data);
-        setResult(answer);
-        if (answer.ok) form.reset();
-      } catch {
-        setResult({ ok: false, message: `No connection. Please try again, or call ${site.phoneLabel}.` });
-      }
-    });
-  }
-
-  function openWhatsApp(data: FormData) {
-    const get = (key: string) => String(data.get(key) ?? "").trim();
-    const text = [
-      `Enquiry: ${get("product")}`,
-      get("use") && `Application: ${get("use")}`,
-      get("quantity") && `Quantity: ${get("quantity")}`,
-      `Name: ${get("name")}`,
-      get("company") && `Company: ${get("company")}`,
-      `Phone: ${get("phone")}`,
-      get("email") && `Email: ${get("email")}`,
-      get("message") && `Details: ${get("message")}`,
-    ]
-      .filter(Boolean)
-      .join("\n");
-    window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-    setResult({ ok: true, message: "WhatsApp should open with these details. Press send there to reach us." });
-  }
+  const { result, sending, submit } = useEnquiry();
 
   return (
     <section className="contact" id="contact">
@@ -54,14 +14,14 @@ export function Enquiry({ product, title = "Tell us what you are making" }: { pr
         <div className="contact-side">
           <h2 data-title>{title}</h2>
           <p>Send the grade, quantity and application. We will reply with a suitable compound and a price.</p>
-          <dl>
+          <dl data-reveal>
             <div><dt>Phone</dt><dd><a href={`tel:${site.phone}`}>{site.phoneLabel}</a></dd></div>
             <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
             <div><dt>Plant</dt><dd><a href={site.map} target="_blank" rel="noreferrer">{site.address}</a></dd></div>
             <div><dt>Hours</dt><dd>{site.hours}</dd></div>
           </dl>
         </div>
-        <form onSubmit={submit}>
+        <form className="fields" data-rise onSubmit={submit}>
           <fieldset className="full">
             <legend>Which product?</legend>
             <div className="picks">

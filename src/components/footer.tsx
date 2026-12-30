@@ -5,7 +5,7 @@ import { products, site } from "@/lib/site";
 export function Footer() {
   return (
     <footer className="footer">
-      <div className="wrap">
+      <div className="wrap" data-reveal>
         <div>
           <Link href="/" className="footer-logo"><Image src="/img/logo.png" alt="Aim Plastic home" width={462} height={240} /></Link>
           <p>{site.address}</p>
@@ -13,15 +13,15 @@ export function Footer() {
         </div>
         <nav aria-label="Products">
           <h2>Products</h2>
-          {products.map((p) => <Link key={p.slug} href={`/products/${p.slug}`}>{p.name}</Link>)}
+          {products.map((p) => <a key={p.slug} href="#contact" data-product={p.name}>{p.name}</a>)}
         </nav>
         <nav aria-label="Company">
           <h2>Company</h2>
-          <Link href="/about">About</Link>
-          <Link href="/products">All products</Link>
+          <Link href="/#about">About</Link>
+          <Link href="/#gallery">Gallery</Link>
           <Link href="/#process">Process</Link>
           <Link href="/#faq">FAQ</Link>
-          <Link href="/contact">Contact</Link>
+          <Link href="/#contact">Contact</Link>
         </nav>
         <div className="reach">
           <h2>Reach us</h2>

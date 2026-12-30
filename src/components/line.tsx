@@ -4,10 +4,10 @@ import { useRef, useState } from "react";
 import { useProgress } from "@/lib/use-progress";
 
 const steps = [
-  { name: "Dosing", text: "PVC resin, plasticisers, stabilisers and additives are measured to the recipe." },
-  { name: "Twin-screw mixing", text: "Heat and shear blend the ingredients into one even melt." },
-  { name: "Cooling and cutting", text: "The melt is cooled and cut into uniform granules." },
-  { name: "Testing and packing", text: "Material is tested, then packed with clear labelling." },
+  { name: "Dosing" },
+  { name: "Twin-screw mixing" },
+  { name: "Cooling and cutting" },
+  { name: "Testing and packing" },
 ];
 
 const feeds = ["#ffffff", "#ffc21a", "#2f7bff", "#e3261f"];
@@ -107,9 +107,9 @@ export function PlantLine() {
         <div className="walk-view"><div ref={track}><Plant /></div></div>
         <div className="wrap">
           <div className="walk-bar" aria-hidden="true"><i /></div>
-          <ol>
+          <ol data-rise>
             {steps.map((s, i) => (
-              <li key={s.name} className={i === step ? "on" : undefined}><h3>{s.name}</h3><p>{s.text}</p></li>
+              <li key={s.name} className={i === step ? "on" : undefined}><h3>{s.name}</h3></li>
             ))}
           </ol>
         </div>

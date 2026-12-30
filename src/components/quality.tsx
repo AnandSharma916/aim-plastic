@@ -4,22 +4,8 @@ import { useRef } from "react";
 import { useProgress } from "@/lib/use-progress";
 
 const groups = [
-  {
-    name: "Cable compound",
-    tests: [
-      { name: "Tensile strength", text: "How much pull it takes before it breaks." },
-      { name: "Elongation", text: "How far it stretches before it breaks." },
-      { name: "Electrical resistivity", text: "How well it keeps current inside the conductor." },
-      { name: "Thermal stability", text: "How long it holds up to processing heat." },
-    ],
-  },
-  {
-    name: "Flame retardant compound, every batch",
-    tests: [
-      { name: "Flame retardancy", text: "How it resists the spread of flame." },
-      { name: "Smoke density", text: "How much smoke it gives off when it burns." },
-    ],
-  },
+  { name: "Cable compound", tests: ["Tensile strength", "Elongation", "Electrical resistivity", "Thermal stability"] },
+  { name: "Flame retardant, every batch", tests: ["Flame retardancy", "Smoke density"] },
 ];
 
 /** A test strip pulled by the reader's scroll. --pull runs 0 to 1; see .puller in sections.css. */
@@ -65,11 +51,7 @@ export function Quality() {
           {groups.map((g) => (
             <div key={g.name} className="tests">
               <h3>{g.name}</h3>
-              <dl data-reveal>
-                {g.tests.map((t) => (
-                  <div key={t.name}><dt>{t.name}</dt><dd>{t.text}</dd></div>
-                ))}
-              </dl>
+              <ul data-reveal>{g.tests.map((t) => <li key={t}>{t}</li>)}</ul>
             </div>
           ))}
         </div>

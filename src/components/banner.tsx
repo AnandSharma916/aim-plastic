@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRef, useState } from "react";
 import { products } from "@/lib/site";
 
@@ -43,7 +42,7 @@ export function Banner() {
             <p>{p.short}</p>
             <div className="actions">
               <a className="btn accent" href="#contact">Get a quote</a>
-              <Link className="btn ghost" href={`/products/${p.slug}`}>View product</Link>
+              <a className="btn ghost" href="#products">View products</a>
             </div>
           </div>
         </div>

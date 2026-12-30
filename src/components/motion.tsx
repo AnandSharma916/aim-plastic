@@ -7,9 +7,30 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 
+const sideways: Record<string, gsap.TweenVars> = { left: { x: -70 }, right: { x: 70 } };
+
+/** What an element stays on screen with: itself, or the box its sticky parent is held inside. */
+function stays(el: Element) {
+  for (let e: Element | null = el; e && e.tagName !== "MAIN"; e = e.parentElement) {
+    // A stacked product sheet is gone once the next one has covered it, so it counts as its own box.
+    if (e.tagName === "ARTICLE") return e;
+    if (getComputedStyle(e).position === "sticky") return e.parentElement!;
+  }
+  return el;
+}
+
+/** Plays when the trigger enters from either edge of the screen and rewinds when it leaves. */
+const replay = (trigger: Element, start = "top 88%"): ScrollTrigger.Vars => ({
+  trigger,
+  start,
+  endTrigger: stays(trigger),
+  end: "bottom 70px",
+  toggleActions: "play reverse play reverse",
+});
+
 /**
  * Smooth scrolling, plus effects switched on by data attributes:
- * reveal, title, words, clip, expand, draw, grow, count and drift.
+ * reveal, rise, title, words, clip, expand, draw, grow, count, drift, run, lift and deck.
  */
 export function Motion() {
   const pathname = usePathname();
@@ -32,7 +53,30 @@ export function Motion() {
           duration: 0.9,
           ease: "power3.out",
           stagger: 0.08,
-          scrollTrigger: { trigger: group, start: "top 85%", once: true },
+          scrollTrigger: replay(group, "top 85%"),
+        });
+      }
+      for (const el of gsap.utils.toArray<HTMLElement>("[data-rise]")) {
+        gsap.from(el, {
+          ...(sideways[el.dataset.rise!] ?? { y: 60 }),
+          opacity: 0,
+          duration: 1,
+          ease: "power3.out",
+          scrollTrigger: replay(el, "top 90%"),
+        });
+      }
+      // Page openings use CSS animations; run them again when the reader scrolls back up.
+      for (const el of gsap.utils.toArray<HTMLElement>(".page-head, .product-hero")) {
+        ScrollTrigger.create({
+          trigger: el,
+          start: "top top",
+          end: "bottom 70px",
+          onEnterBack: () => {
+            for (const a of el.getAnimations({ subtree: true })) {
+              a.cancel();
+              a.play();
+            }
+          },
         });
       }
       // Headings rise line by line from behind a mask.
@@ -48,7 +92,7 @@ export function Motion() {
               duration: 1.1,
               ease: "power4.out",
               stagger: 0.1,
-              scrollTrigger: { trigger: el, start: "top 88%", once: true },
+              scrollTrigger: replay(el),
             }),
         });
       }
@@ -67,7 +111,7 @@ export function Motion() {
           clipPath: "inset(100% 0% 0% 0%)",
           duration: 1.2,
           ease: "power4.inOut",
-          scrollTrigger: { trigger: el, start: "top 88%", once: true },
+          scrollTrigger: replay(el),
         });
       }
       for (const el of gsap.utils.toArray<HTMLElement>("[data-expand]")) {
@@ -93,20 +137,22 @@ export function Motion() {
           scaleX: 0,
           duration: 1.4,
           ease: "power3.inOut",
-          scrollTrigger: { trigger: bar, start: "top 90%", once: true },
+          scrollTrigger: replay(bar, "top 90%"),
         });
       }
       for (const el of gsap.utils.toArray<HTMLElement>("[data-count]")) {
         const counter = { v: 0 };
         const end = Number(el.dataset.count);
+        const print = () => {
+          el.textContent = Math.round(counter.v).toLocaleString("en-IN");
+        };
+        print();
         gsap.to(counter, {
           v: end,
           duration: 1.6,
           ease: "power2.out",
-          scrollTrigger: { trigger: el, start: "top 90%", once: true },
-          onUpdate: () => {
-            el.textContent = Math.round(counter.v).toLocaleString("en-IN");
-          },
+          scrollTrigger: replay(el, "top 90%"),
+          onUpdate: print,
         });
       }
 
@@ -118,7 +164,38 @@ export function Motion() {
         );
       }
 
+      // Lines of type travel with the scroll and return when it reverses.
+      for (const el of gsap.utils.toArray<HTMLElement>("[data-run]")) {
+        const [from, to] = el.dataset.run === "left" ? [-6, -18] : [-30, -18];
+        gsap.fromTo(el, { xPercent: from }, { xPercent: to, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: 1.2 } });
+      }
+      for (const el of gsap.utils.toArray<HTMLElement>("[data-lift]")) {
+        const y = el.dataset.lift === "up" ? 90 : -90;
+        gsap.fromTo(el, { y }, { y: -y, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: 0.6 } });
+      }
+      // A card sinks back while the next one climbs over it.
+      for (const deck of gsap.utils.toArray<HTMLElement>("[data-deck]")) {
+        const cards = [...deck.children];
+        cards.slice(1).forEach((next, i) => {
+          gsap.to(cards[i].firstElementChild, {
+            scale: 0.88,
+            rotateX: -9,
+            ease: "none",
+            scrollTrigger: { trigger: next, start: "top bottom", end: "top 120px", scrub: true },
+          });
+        });
+      }
+      // Opening an answer or changing a grade moves everything below it.
+      let timer = 0;
+      const resized = new ResizeObserver(() => {
+        clearTimeout(timer);
+        timer = window.setTimeout(() => ScrollTrigger.refresh(), 300);
+      });
+      resized.observe(document.body);
+
       return () => {
+        clearTimeout(timer);
+        resized.disconnect();
         gsap.ticker.remove(raf);
         lenis.destroy();
       };
