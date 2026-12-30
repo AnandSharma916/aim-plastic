@@ -158,8 +158,9 @@
 }
 
 /* Lines of type that travel with the scroll */
-.ribbon { overflow: hidden; padding-block: 0 var(--space); }
-.ribbon > div { display: flex; align-items: center; width: max-content; font-size: clamp(3.6rem, 11vw, 11rem); line-height: 1.12; font-weight: 740; font-stretch: 112%; letter-spacing: -.045em; white-space: nowrap; }
+.about:has(+ .ribbon) { padding-bottom: 0; }
+.ribbon { overflow: hidden; padding-block: clamp(32px, 4vw, 56px); }
+.ribbon > div { display: flex; align-items: center; width: max-content; font-size: clamp(2.3rem, 5.5vw, 6rem); line-height: 1.25; font-weight: 740; font-stretch: 112%; letter-spacing: -.045em; white-space: nowrap; }
 .ribbon > div:nth-child(2) { color: var(--blue); }
 .ribbon span { margin-right: .22em; }
 .ribbon i { position: relative; width: 1.7em; height: .74em; margin-right: .22em; overflow: hidden; border-radius: 1em; }

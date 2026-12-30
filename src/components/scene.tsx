@@ -48,9 +48,20 @@ export function Scene() {
       { rootMargin: "0px 0px -25% 0px" },
     );
     observer.observe(root.current!);
+    // Fetch the 3D code two screens early, so slow connections do not show an empty section.
+    const early = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        early.disconnect();
+        import("@/lib/granules").catch(() => {});
+      },
+      { rootMargin: "0px 0px 200% 0px" },
+    );
+    early.observe(root.current!);
     return () => {
       gone = true;
       observer.disconnect();
+      early.disconnect();
       scene.current?.dispose();
       scene.current = undefined;
     };

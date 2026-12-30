@@ -120,3 +120,12 @@
   .float b, .float > a:is(:hover, :focus-visible) b { margin-inline: 5px 0; }
   .float .whatsapp svg, .float .ring-us svg { width: 21px; height: 21px; }
 }
+@media (max-width: 359px) and (orientation: portrait) {
+  .scene-product { padding-top: 40svh; }
+  .scene-product h2 { font-size: 1.75rem; }
+  .scene-product h2 + .btn { margin-top: 14px; }
+}
+/* Small laptops and wide tablets: keep the last product tab clear of the shortcuts */
+@media (min-width: 901px) and (max-width: 1500px) {
+  .scene-nav { padding-right: 96px; }
+}
